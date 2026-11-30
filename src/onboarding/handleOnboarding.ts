@@ -52,10 +52,9 @@ export async function handleTypeSelect(interaction: StringSelectMenuInteraction)
   const row = new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu);
 
   // Send it
-  await interaction.reply({
+  await interaction.update({
     content: 'באיזה מוסד אתה לומד?',
     components: [row],
-    flags: MessageFlags.Ephemeral,
   });
 }
 
@@ -72,10 +71,6 @@ export async function handleInstitutionSelect(
 
   // 2. The questions, with the text box inside it
   const fieldLabel = new LabelBuilder().setLabel('מה אתה לומד?').setTextInputComponent(fieldInput);
-
-  const yearLabel = new LabelBuilder()
-  .setLabel('איזה שנה אתה?')
-  .setStringSelectMenuComponent(/* ? */);
 
   // 3. The form window, with the question inside it
   const modal = new ModalBuilder()
