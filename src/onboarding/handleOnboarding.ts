@@ -70,8 +70,12 @@ export async function handleInstitutionSelect(
     .setCustomId('onboarding:studies')
     .setStyle(TextInputStyle.Short);
 
-  // 2. The question, with the text box inside it
+  // 2. The questions, with the text box inside it
   const fieldLabel = new LabelBuilder().setLabel('מה אתה לומד?').setTextInputComponent(fieldInput);
+
+  const yearLabel = new LabelBuilder()
+  .setLabel('איזה שנה אתה?')
+  .setStringSelectMenuComponent(/* ? */);
 
   // 3. The form window, with the question inside it
   const modal = new ModalBuilder()
