@@ -1,19 +1,12 @@
 import {
   ActionRowBuilder,
-  LabelBuilder,
   MessageFlags,
-  ModalBuilder,
   StringSelectMenuBuilder,
-  TextInputBuilder,
-  TextInputStyle,
   type ButtonInteraction,
   type StringSelectMenuInteraction,
 } from 'discord.js';
-import {
-  findInstitution,
-  getInstitutionsByType,
-  type InstitutionType,
-} from '../config/institutions.js';
+import { getInstitutionsByType, type InstitutionType } from '../config/institutions.js';
+import { FIELD_CATEGORIES } from '../config/fields.js';
 
 export async function handleSignupButton(interaction: ButtonInteraction): Promise<void> {
   // 1. Build the menu
@@ -63,21 +56,20 @@ export async function handleInstitutionSelect(
 ): Promise<void> {
   const chosenInstitution = interaction.values[0];
   if (!chosenInstitution) return;
-  const option = findInstitution(chosenInstitution);
-  // 1. The text box where the user types
-  const fieldInput = new TextInputBuilder()
-    .setCustomId('onboarding:studies')
-    .setStyle(TextInputStyle.Short);
+  const options = FIELD_CATEGORIES.map((category) => ({
+    label: category.name,
+    value: category.id,
+  }));
 
-  // 2. The questions, with the text box inside it
-  const fieldLabel = new LabelBuilder().setLabel('מה אתה לומד?').setTextInputComponent(fieldInput);
+  const menu = new StringSelectMenuBuilder()
+    .setCustomId('onboarding:category')
+    .setPlaceholder('בחר תחום')
+    .addOptions(options);
 
-  // 3. The form window, with the question inside it
-  const modal = new ModalBuilder()
-    .setCustomId('onboarding:studiesForm')
-    .setTitle('פרטי הלימודים - ' + option?.name)
-    .addLabelComponents(fieldLabel);
+  const row = new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu);
 
-  // 4. Show the window
-  await interaction.showModal(modal);
+  await interaction.update({
+    content: 'באיזה תחום אתה לומד?',
+    components: [row],
+  });
 }
